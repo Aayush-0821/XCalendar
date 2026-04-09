@@ -1,26 +1,115 @@
+/* ALWAYS AT TOP */
+@import url('https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
 @import "tailwindcss";
 
+/* Then everything else */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #141414;
+  --bg-accent: #181818;
+  --bg-special: #2b2b2c;
+
+  --hero-primary: #ea763f;
+  --hero-primary-faded: #432a1f;
+  --hero-secondary: #f97316;
+  --hero-secondary-faded: #291e19;
+
+  --text-primary: #fafafa;
+  --text-secondary: #b1b1b1;
+  --text-special: #ff8245;
+  --text-black: #000000;
+
+  --border-default: #2c2c2c;
+  --border-faded: #1f1f1f;
+  --border-green: #134e3a;
+  --border-special: #ea763f;
+
+  --accent-primary: #ea763f;
+  --accent-secondary: #f97316;
+  --accent-special: #ff8245;
+
+  --hover-special: #432a1f;
+  --hover-primary: #ea763f;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Hide scrollbar but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  width:0px;
+  height: 0px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* animations AFTER */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-fadeIn {
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-smooth {
+  animation: fadeInSmooth 0.5s ease forwards;
+}
+
+/* font utility */
+.font-fancy {
+  font-family: 'Fleur De Leah', cursive;
+}
+
+.notes-font{
+  font-family: "Lobster",cursive;
+}
+
+/* Skeleton Animations */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08); /* increased visibility */
+  border-radius: 8px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.25),  /* stronger shimmer */
+    transparent
+  );
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
